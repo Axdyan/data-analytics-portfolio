@@ -3,14 +3,14 @@
   "label": "03: Defence Procurement Intelligence",
   "notebook_name": "03_load_explore.ipynb",
   "measured_on": "2026-09-04",
-  "run_date": "2026-11-30",
-  "run_at_utc": "2026-11-30 18:18:42",
+  "run_date": "2026-12-07",
+  "run_at_utc": "2026-12-07 18:24:11",
   "environment": {
     "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
     "python": "3.14.10",
     "duckdb": "1.5.5",
     "git_sha": "e217475669463be60b1f0938acd20f70346cccb7",
-    "github_run_id": "46482642617"
+    "github_run_id": "47889964101"
   },
   "sources": [
     {
@@ -28,7 +28,7 @@
     "cells": 77,
     "code_cells": 77,
     "executed": 77,
-    "elapsed_s": 9.4,
+    "elapsed_s": 9.7,
     "error": null,
     "cell_times": [
       {
@@ -38,7 +38,7 @@
       },
       {
         "position": 2,
-        "seconds": 1.7,
+        "seconds": 0.6,
         "opening": "Download the file and write down what actually came back: when I pulled it,"
       },
       {
@@ -48,7 +48,7 @@
       },
       {
         "position": 4,
-        "seconds": 0.9,
+        "seconds": 0.8,
         "opening": "Everything loads as text. read_csv_auto would guess types here and I'd"
       },
       {
@@ -58,7 +58,7 @@
       },
       {
         "position": 6,
-        "seconds": 0.2,
+        "seconds": 0.3,
         "opening": "Check the column names before writing anything against this table. Headers"
       },
       {
@@ -73,7 +73,7 @@
       },
       {
         "position": 9,
-        "seconds": 0.1,
+        "seconds": 0.2,
         "opening": "Build the staging table: short names, types I picked rather than types that"
       },
       {
@@ -313,7 +313,7 @@
       },
       {
         "position": 57,
-        "seconds": 1.7,
+        "seconds": 2.4,
         "opening": "Chart 1, the deliverable in a picture. Reading A is a point, reading B is a"
       },
       {
@@ -5169,7 +5169,7 @@
     "not_run": 0,
     "not_reproducible": 3
   },
-  "verdict": "89 of 337 listed figures reproduced on 2026-11-30; 185 drifted inside the band; 60 drifted outside the band; 3 not reproducible in CI by design.",
+  "verdict": "89 of 337 listed figures reproduced on 2026-12-07; 185 drifted inside the band; 60 drifted outside the band; 3 not reproducible in CI by design.",
   "blocked_rule": null,
   "any_source_changed": true,
   "expected_change": true,

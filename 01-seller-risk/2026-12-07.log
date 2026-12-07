@@ -1,0 +1,27 @@
+18:24:10  project 01-seller-risk in /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/01-seller-risk
+18:24:10  source olist_kaggle: all 9 files present, no download
+18:24:10  executing 01_load_explore.ipynb
+18:24:12  cell   1      0.0s  DuckDB: an in-process SQL engine, good for querying CSVs directly without a separate datab
+18:24:12  cell   2      0.0s  Opens (or creates) a local database file to hold the loaded tables
+18:24:12  cell   3      0.0s  Names of the raw Olist CSVs to load, one table per file
+18:24:14  cell   4      2.7s  Load each CSV into its own table, replacing it if it already exists
+18:24:14  cell   5      0.0s  Confirm all 9 tables loaded successfully
+18:24:14  cell   6      0.0s  Row counts per table, a quick sanity check against the known Olist dataset sizes
+18:24:14  cell   7      0.0s  Check column names and types before writing queries against this table
+18:24:14  cell   8      0.0s  Get a quick picture of the orders table: total rows, how many are missing
+18:24:14  cell   9      0.0s  Naive math predicted only ~2 mismatched rows, but that assumed status and
+18:24:14  cell  10      0.0s  Check the flip side: orders not marked delivered that still have a
+18:24:14  cell  12      0.1s  Build a clean view of delivered orders with a valid delivery date, plus how
+18:24:14  cell  13      0.0s  Sanity check: row count should be 96,478 delivered orders minus the 8 with
+18:24:15  cell  14      0.1s  Attach seller_id to each order via order_items. DISTINCT avoids counting the
+18:24:15  cell  15      0.1s  Aggregate order-level lateness up to one row per seller: order volume,
+18:24:15  cell  16      0.0s  Look at the spread of order volume per seller before deciding on a
+18:24:15  cell  17      0.0s  Restrict to sellers with at least the median order count (7), so the late
+18:24:15  cell  19      0.2s  Final Stage 3 output: sellers with enough order volume to trust the rate,
+18:24:17  cell  21      1.6s  Histogram: how late rate is distributed across the 1,514 sellers with
+18:24:17  cell  23      0.1s  Horizontal bar chart: the 15 sellers with the highest late rate (7+ orders)
+18:24:17  cell  24      0.0s  
+18:24:17  notebook finished: 20 of 20 code cells in 6.5s
+18:24:17  source olist_kaggle: unchanged, identical to the committed fingerprint (9 entries)
+18:24:19  report written: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/ci/reports/01-seller-risk/2026-12-07.md
+18:24:19  56 of 56 listed figures reproduced on 2026-12-07.

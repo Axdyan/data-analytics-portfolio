@@ -1,15 +1,15 @@
-# Reproducibility summary, 2026-11-30
+# Reproducibility summary, 2026-12-07
 
 Every figure quoted in a shipped project's README and findings memo, re-measured on a fresh pull of its sources by the project's own notebook. Same bytes must give the same number; different bytes are publisher drift and are read under the contract in `ci/policy.yml`.
 
 | Project | Listed | Reproduced | Drift | Outside band | Failed | Not run | Not reproducible | Sources | Report |
 |---|---:|---:|---:|---:|---:|---:|---:|---|---|
-| 01: Seller Risk Scoring | 56 | 56 | 0 | 0 | 0 | 0 | 0 | olist_kaggle unchanged | [2026-11-30](01-seller-risk/2026-11-30.md) |
-| 02: Funnel and Retention | 22 | 22 | 0 | 0 | 0 | 0 | 0 | cosmetics_kaggle unchanged | [2026-11-30](02-funnel-retention/2026-11-30.md) |
-| 03: Defence Procurement Intelligence | 337 | 89 | 185 | 60 | 0 | 0 | 3 | canadabuys_history changed | [2026-11-30](03-defence-procurement/2026-11-30.md) |
-| 04: Wind Repowering Uplift | 220 | 108 | 96 | 11 | 0 | 0 | 5 | uswtdb_current changed; uswtdb_2018_archive unchanged; eia923_closed unchanged; eia923_provisional changed | [2026-11-30](04-wind-repowering/2026-11-30.md) |
-| 06: Ontario Demand Forecast | 284 | 277 | 5 | 1 | 0 | 0 | 1 | ieso_demand_closed unchanged; ieso_demand_current changed; ieso_zonal_closed unchanged; ieso_zonal_current changed | [2026-11-30](06-ontario-demand-forecast/2026-11-30.md) |
+| 01: Seller Risk Scoring | 56 | 56 | 0 | 0 | 0 | 0 | 0 | olist_kaggle unchanged | [2026-12-07](01-seller-risk/2026-12-07.md) |
+| 02: Funnel and Retention | 22 | 22 | 0 | 0 | 0 | 0 | 0 | cosmetics_kaggle unchanged | [2026-12-07](02-funnel-retention/2026-12-07.md) |
+| 03: Defence Procurement Intelligence | 337 | 89 | 185 | 60 | 0 | 0 | 3 | canadabuys_history changed | [2026-12-07](03-defence-procurement/2026-12-07.md) |
+| 04: Wind Repowering Uplift | 220 | 108 | 96 | 11 | 0 | 0 | 5 | uswtdb_current changed; uswtdb_2018_archive unchanged; eia923_closed unchanged; eia923_provisional changed | [2026-12-07](04-wind-repowering/2026-12-07.md) |
+| 06: Ontario Demand Forecast | 284 | 277 | 5 | 1 | 0 | 0 | 1 | ieso_demand_closed unchanged; ieso_demand_current changed; ieso_zonal_closed unchanged; ieso_zonal_current changed | [2026-12-07](06-ontario-demand-forecast/2026-12-07.md) |
 | 05-additive-trade | excluded | | | | | | | In build in a parallel session and not yet committed. Its backfill is eight StatCan CIMT packages, about 3.1 GB of zips over 1988 to 2026, which does not fit a scheduled runner. To be revisited when it ships; a cached Parquet artifact keyed on its run log is the likely route.
  | |
 
-Badge: 552 of 919 on 2026-11-30, 358 drifted (yellow).
+Badge: 552 of 919 on 2026-12-07, 358 drifted (yellow).
