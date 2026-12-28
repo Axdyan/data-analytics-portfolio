@@ -1,0 +1,42 @@
+15:32:01  project 04-wind-repowering in /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering
+15:32:01  executing 04_load_explore.ipynb
+15:32:02  cell   1      0.0s  Nothing here needs a database yet. Before I commit to pulling turbine data I want
+15:32:03  cell   2      0.5s  The turbine data is served by a PostgREST API, and PostgREST publishes an OpenAPI
+15:32:03  cell   3      0.6s  Older releases are catalogued as separate records rather than as versions of one
+15:32:03  cell   4      0.0s  One block per matching record: the id, its dates, its files and its links. The
+15:32:04  cell   5      0.6s  The bulk downloads have moved host at least once over the years, so I check which
+15:32:04  cell   6      0.2s  Every release ships a changelog, and it is 31 KB against 5 MB for a data file, so it
+15:32:04  cell   7      0.0s  The lines that mention the fields I depend on, with one line of context either side.
+15:32:10  cell   8      5.3s  The oldest release, April 2018. Rotor diameters recorded in here predate every
+15:32:10  cell   9      0.0s  What is actually inside the archive and what the columns are called. A file from 2018
+15:32:10  cell  10      0.2s  The changelog records the retrofit fields being renamed part way through the series,
+15:32:10  cell  11      0.0s  Pull the CSV out of the archive so it can be read directly. The zip also carries a
+15:32:10  cell  12      0.0s  Opens (or creates) the local database file that holds this project's tables.
+15:32:10  cell  13      0.3s  Load the 2018 file as text, every column. This one codes missing numbers as -9999 and
+15:32:10  cell  14      0.1s  Row count first, then how often the two fields the rotor comparison rests on are not
+15:32:13  cell  15      2.4s  Pull the current turbine table and write down what actually came back: when I pulled
+15:32:13  cell  16      0.3s  Load it as text, same as the 2018 file. A REST endpoint can change a type between
+15:32:13  cell  17      0.0s  Row and column counts against the manifest. A REST endpoint that silently caps its
+15:32:13  cell  18      0.0s  How many turbines are marked as retrofitted, and in which years. This is the treatment
+15:32:13  cell  19      0.0s  The question the rotor comparison rests on. If a repowered turbine keeps its case_id
+15:32:13  cell  20      0.0s  The same overlap broken out by retrofit year. If the loss is uniform the comparison is
+15:32:13  cell  21      0.0s  The turbine identifier does not survive a repowering, so I need a key that identifies
+15:32:13  cell  22      0.0s  First candidate bridge. For every repowered turbine, does its project id appear
+15:32:13  cell  23      0.0s  Second candidate bridge, in case the project id is thinly populated. Project name plus
+15:32:13  cell  24      0.0s  One project, both files side by side. A rotor ratio computed across a hundred projects
+15:32:14  cell  25      0.7s  Only the current year of the generation data was ever confirmed as a download. The
+15:32:14  cell  26      0.1s  Two years from opposite ends of the range. The risk here is not that a file is missing,
+15:32:14  cell  27      0.0s  What is actually inside each archive. The naming of these workbooks has changed over the
+15:32:14  cell  28      0.0s  The download reported 200 and the file then would not open, so the first question is
+15:32:14  cell  29      0.2s  Where these files actually live. HEAD came back 503 on every past year while GET came
+15:32:14  cell  30      0.0s  A fetch that refuses to save anything that is not really an archive. This publisher
+15:32:14  cell  31      0.1s  Prove the guard rejects something before thirteen downloads depend on it. The path that
+15:32:14  cell  32      0.0s  Clear out the files that turned out to be web pages. I test each one before deleting it
+15:32:14  cell  33      0.1s  ERROR ValueError: 2013: not an archive. status 403, type text/html, 442 bytes, starts b'<HTM', url https://www.eia.gov/electricity/data/eia923/archive/xls/f923_2013.zip
+15:32:14  notebook finished: 32 of 87 code cells in 13.2s, stopped with ValueError
+15:32:14  source uswtdb_current: changed, 1 of 1 entries differ: (file)
+15:32:14  source uswtdb_2018_archive: unchanged, identical to the committed fingerprint (1 entries)
+15:32:14  source eia923_closed: missing, no fingerprint could be read after the run
+15:32:14  source eia923_provisional: missing, no fingerprint could be read after the run
+15:32:15  report written: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/ci/reports/04-wind-repowering/2026-12-28.md
+15:32:15  33 of 220 listed figures reproduced on 2026-12-28; 1 drifted inside the band; 181 not run; 5 not reproducible in CI by design.

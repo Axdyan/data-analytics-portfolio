@@ -3,14 +3,14 @@
   "label": "04: Wind Repowering Uplift",
   "notebook_name": "04_load_explore.ipynb",
   "measured_on": "2026-09-09",
-  "run_date": "2026-12-21",
-  "run_at_utc": "2026-12-21 14:11:19",
+  "run_date": "2026-12-28",
+  "run_at_utc": "2026-12-28 15:32:01",
   "environment": {
     "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
     "python": "3.14.11",
     "duckdb": "1.5.5",
     "git_sha": "e217475669463be60b1f0938acd20f70346cccb7",
-    "github_run_id": "50818825345"
+    "github_run_id": "52326612428"
   },
   "sources": [
     {
@@ -18,20 +18,20 @@
       "refresh": "reissued several times a year by USGS; the API serves the current release",
       "policy": "uswtdb_current",
       "observed": {
-        "": "ee1e259fd94489cd1fe3df36fffaa533afacf1d05e804eff68fcbed33540bd8e"
+        "": "4eed36ff4d38d7ae11fca5e1dcee7aee3db4bf54320fdeb441965c6d6523a804"
       },
-      "status": "unchanged",
-      "detail": "identical to the committed fingerprint (1 entries)"
+      "status": "changed",
+      "detail": "1 of 1 entries differ: (file)"
     },
     {
       "id": "uswtdb_2018_archive",
       "refresh": "an archived release with a fixed catalogue entry",
       "policy": "archived_release",
       "observed": {
-        "uswtdb_v1_0_20180419.zip": "9cfe773c8b001b10740d1f874c4de56aaf2d5da7676dea4a560dba872e9b5afa"
+        "uswtdb_v1_0_20180419.zip": "66cd616f70b6df5606e3f425aec2086b74171d9c5047f06641aa9540fdb7984d"
       },
-      "status": "changed",
-      "detail": "1 of 1 entries differ: uswtdb_v1_0_20180419.zip (this source is not expected to change)"
+      "status": "unchanged",
+      "detail": "identical to the committed fingerprint (1 entries)"
     },
     {
       "id": "eia923_closed",
@@ -68,29 +68,29 @@
   "notebook": {
     "cells": 87,
     "code_cells": 87,
-    "executed": 8,
-    "elapsed_s": 85.2,
+    "executed": 32,
+    "elapsed_s": 13.2,
     "error": {
-      "position": 9,
-      "opening": "What is actually inside the archive and what the columns are called. A file from 2018",
-      "ename": "BadZipFile",
-      "evalue": "File is not a zip file",
-      "elapsed_s": 0.3
+      "position": 33,
+      "opening": "Every year the panel needs. Each file is checked before it is written, so a year that",
+      "ename": "ValueError",
+      "evalue": "2013: not an archive. status 403, type text/html, 442 bytes, starts b'<HTM', url https://www.eia.gov/electricity/data/eia923/archive/xls/f923_2013.zip",
+      "elapsed_s": 0.1
     },
     "cell_times": [
       {
         "position": 1,
-        "seconds": 0.1,
+        "seconds": 0.0,
         "opening": "Nothing here needs a database yet. Before I commit to pulling turbine data I want"
       },
       {
         "position": 2,
-        "seconds": 0.2,
+        "seconds": 0.5,
         "opening": "The turbine data is served by a PostgREST API, and PostgREST publishes an OpenAPI"
       },
       {
         "position": 3,
-        "seconds": 23.2,
+        "seconds": 0.6,
         "opening": "Older releases are catalogued as separate records rather than as versions of one"
       },
       {
@@ -100,12 +100,12 @@
       },
       {
         "position": 5,
-        "seconds": 3.4,
+        "seconds": 0.6,
         "opening": "The bulk downloads have moved host at least once over the years, so I check which"
       },
       {
         "position": 6,
-        "seconds": 26.1,
+        "seconds": 0.2,
         "opening": "Every release ships a changelog, and it is 31 KB against 5 MB for a data file, so it"
       },
       {
@@ -115,8 +115,128 @@
       },
       {
         "position": 8,
-        "seconds": 30.4,
+        "seconds": 5.3,
         "opening": "The oldest release, April 2018. Rotor diameters recorded in here predate every"
+      },
+      {
+        "position": 9,
+        "seconds": 0.0,
+        "opening": "What is actually inside the archive and what the columns are called. A file from 2018"
+      },
+      {
+        "position": 10,
+        "seconds": 0.2,
+        "opening": "The changelog records the retrofit fields being renamed part way through the series,"
+      },
+      {
+        "position": 11,
+        "seconds": 0.0,
+        "opening": "Pull the CSV out of the archive so it can be read directly. The zip also carries a"
+      },
+      {
+        "position": 12,
+        "seconds": 0.0,
+        "opening": "Opens (or creates) the local database file that holds this project's tables."
+      },
+      {
+        "position": 13,
+        "seconds": 0.3,
+        "opening": "Load the 2018 file as text, every column. This one codes missing numbers as -9999 and"
+      },
+      {
+        "position": 14,
+        "seconds": 0.1,
+        "opening": "Row count first, then how often the two fields the rotor comparison rests on are not"
+      },
+      {
+        "position": 15,
+        "seconds": 2.4,
+        "opening": "Pull the current turbine table and write down what actually came back: when I pulled"
+      },
+      {
+        "position": 16,
+        "seconds": 0.3,
+        "opening": "Load it as text, same as the 2018 file. A REST endpoint can change a type between"
+      },
+      {
+        "position": 17,
+        "seconds": 0.0,
+        "opening": "Row and column counts against the manifest. A REST endpoint that silently caps its"
+      },
+      {
+        "position": 18,
+        "seconds": 0.0,
+        "opening": "How many turbines are marked as retrofitted, and in which years. This is the treatment"
+      },
+      {
+        "position": 19,
+        "seconds": 0.0,
+        "opening": "The question the rotor comparison rests on. If a repowered turbine keeps its case_id"
+      },
+      {
+        "position": 20,
+        "seconds": 0.0,
+        "opening": "The same overlap broken out by retrofit year. If the loss is uniform the comparison is"
+      },
+      {
+        "position": 21,
+        "seconds": 0.0,
+        "opening": "The turbine identifier does not survive a repowering, so I need a key that identifies"
+      },
+      {
+        "position": 22,
+        "seconds": 0.0,
+        "opening": "First candidate bridge. For every repowered turbine, does its project id appear"
+      },
+      {
+        "position": 23,
+        "seconds": 0.0,
+        "opening": "Second candidate bridge, in case the project id is thinly populated. Project name plus"
+      },
+      {
+        "position": 24,
+        "seconds": 0.0,
+        "opening": "One project, both files side by side. A rotor ratio computed across a hundred projects"
+      },
+      {
+        "position": 25,
+        "seconds": 0.7,
+        "opening": "Only the current year of the generation data was ever confirmed as a download. The"
+      },
+      {
+        "position": 26,
+        "seconds": 0.1,
+        "opening": "Two years from opposite ends of the range. The risk here is not that a file is missing,"
+      },
+      {
+        "position": 27,
+        "seconds": 0.0,
+        "opening": "What is actually inside each archive. The naming of these workbooks has changed over the"
+      },
+      {
+        "position": 28,
+        "seconds": 0.0,
+        "opening": "The download reported 200 and the file then would not open, so the first question is"
+      },
+      {
+        "position": 29,
+        "seconds": 0.2,
+        "opening": "Where these files actually live. HEAD came back 503 on every past year while GET came"
+      },
+      {
+        "position": 30,
+        "seconds": 0.0,
+        "opening": "A fetch that refuses to save anything that is not really an archive. This publisher"
+      },
+      {
+        "position": 31,
+        "seconds": 0.1,
+        "opening": "Prove the guard rejects something before thirteen downloads depend on it. The path that"
+      },
+      {
+        "position": 32,
+        "seconds": 0.0,
+        "opening": "Clear out the files that turned out to be web pages. I test each one before deleting it"
       }
     ],
     "retried_after": null
@@ -131,9 +251,9 @@
       ],
       "kind": "count",
       "expected": 28,
-      "measured": null,
-      "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "measured": 28,
+      "status": "reproduced",
+      "reason": "unchanged although a source moved",
       "note": "",
       "round": 0
     },
@@ -145,9 +265,9 @@
       ],
       "kind": "count",
       "expected": 75727,
-      "measured": null,
-      "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "measured": 77839,
+      "status": "drift",
+      "reason": "source changed; inside the band for kind count",
       "note": "",
       "round": 0
     },
@@ -159,9 +279,9 @@
       ],
       "kind": "count",
       "expected": 57636,
-      "measured": null,
-      "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "measured": 57636,
+      "status": "reproduced",
+      "reason": "",
       "note": "",
       "round": 0
     },
@@ -175,7 +295,7 @@
       "expected": 14077,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name fct_generation_plant_year does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 0
     },
@@ -189,7 +309,7 @@
       "expected": 1486,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name fct_generation_plant_year does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 0
     },
@@ -203,7 +323,7 @@
       "expected": "2013 to 2025",
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name fct_generation_plant_year does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 0
     },
@@ -217,7 +337,7 @@
       "expected": 8480,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name fct_turbine does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 0
     },
@@ -232,7 +352,7 @@
       "expected": 1529,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name dq_assertions does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 0
     },
@@ -246,7 +366,7 @@
       "expected": 17,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name fct_turbine does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 0
     },
@@ -260,7 +380,7 @@
       "expected": 13,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name plant_scope does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 0
     },
@@ -274,7 +394,7 @@
       "expected": "2001 to 2012",
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name plant_scope does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 0
     },
@@ -288,7 +408,7 @@
       "expected": 2024,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name plant_scope does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 0
     },
@@ -302,7 +422,7 @@
       "expected": 567,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name plant_scope does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 0
     },
@@ -316,7 +436,7 @@
       "expected": 1208,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name plant_scope does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 0
     },
@@ -330,7 +450,7 @@
       "expected": 10.5,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name fct_turbine does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 1
     },
@@ -344,7 +464,7 @@
       "expected": 4,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name fct_turbine does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 0
     },
@@ -358,7 +478,7 @@
       "expected": 9,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name fct_turbine does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 0
     },
@@ -372,7 +492,7 @@
       "expected": 92.2,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name plant_scope does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 1
     },
@@ -386,7 +506,7 @@
       "expected": 3615,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name dq_assertions does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 0
     },
@@ -400,7 +520,7 @@
       "expected": 4.8,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name fct_turbine does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 1
     },
@@ -414,7 +534,7 @@
       "expected": 2.4,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name fct_turbine does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 1
     },
@@ -428,7 +548,7 @@
       "expected": 1348,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name fct_generation_plant_year does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 0
     },
@@ -442,7 +562,7 @@
       "expected": 624,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name fct_generation_plant_year does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 0
     },
@@ -456,7 +576,7 @@
       "expected": 754,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name fct_generation_plant_year does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 0
     },
@@ -471,7 +591,7 @@
       "expected": 80,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name panel_balanced does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 0
     },
@@ -486,7 +606,7 @@
       "expected": 7,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name panel_balanced does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 0
     },
@@ -501,7 +621,7 @@
       "expected": 498,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name panel_balanced does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 0
     },
@@ -515,7 +635,7 @@
       "expected": 0,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name panel_balanced does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 0
     },
@@ -529,7 +649,7 @@
       "expected": 90,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name plant_scope does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 0
     },
@@ -543,7 +663,7 @@
       "expected": 29,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name dq_assertions does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 0
     },
@@ -557,7 +677,7 @@
       "expected": 1,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name plant_scope does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 0
     },
@@ -571,7 +691,7 @@
       "expected": 9,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name plant_scope does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 0
     },
@@ -585,7 +705,7 @@
       "expected": 10,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name dq_assertions does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 0
     },
@@ -599,7 +719,7 @@
       "expected": 100.0,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name panel_balanced does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 1
     },
@@ -613,7 +733,7 @@
       "expected": 100.0,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name panel_balanced does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 1
     },
@@ -627,7 +747,7 @@
       "expected": 105.9,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name panel_balanced does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 1
     },
@@ -641,7 +761,7 @@
       "expected": 104.0,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name panel_balanced does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 1
     },
@@ -655,7 +775,7 @@
       "expected": 95.4,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name panel_balanced does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 1
     },
@@ -669,7 +789,7 @@
       "expected": 96.4,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name panel_balanced does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 1
     },
@@ -683,7 +803,7 @@
       "expected": 101.3,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name panel_balanced does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 1
     },
@@ -697,7 +817,7 @@
       "expected": 100.3,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name panel_balanced does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 1
     },
@@ -711,7 +831,7 @@
       "expected": 96.1,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name panel_balanced does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 1
     },
@@ -725,7 +845,7 @@
       "expected": 98.3,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name panel_balanced does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 1
     },
@@ -739,7 +859,7 @@
       "expected": 96.2,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name panel_balanced does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 1
     },
@@ -753,7 +873,7 @@
       "expected": 96.4,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name panel_balanced does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 1
     },
@@ -767,7 +887,7 @@
       "expected": 93.5,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name panel_balanced does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 1
     },
@@ -781,7 +901,7 @@
       "expected": 93.2,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name panel_balanced does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 1
     },
@@ -795,7 +915,7 @@
       "expected": 135,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name dim_plant_export does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 0
     },
@@ -809,7 +929,7 @@
       "expected": 81,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name dim_plant_export does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 0
     },
@@ -879,7 +999,7 @@
       "expected": 118.9,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name plant_cap_2018 does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 1
     },
@@ -893,7 +1013,7 @@
       "expected": 130.9,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name plant_cap_2018 does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 1
     },
@@ -907,7 +1027,7 @@
       "expected": 10.1,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name plant_cap_2018 does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 1
     },
@@ -921,7 +1041,7 @@
       "expected": 71.8,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name plant_cap_2018 does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 1
     },
@@ -935,7 +1055,7 @@
       "expected": 72.8,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name plant_cap_2018 does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 1
     },
@@ -949,7 +1069,7 @@
       "expected": 1.4,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name plant_cap_2018 does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 1
     },
@@ -964,7 +1084,7 @@
       "expected": 8.7,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name plant_cap_2018 does not exist! (the notebook stopped at cell 33)",
       "note": "the README rounds it to nine points",
       "round": 1
     },
@@ -979,7 +1099,7 @@
       "expected": 0.266,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name mart_estimates does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 3
     },
@@ -994,7 +1114,7 @@
       "expected": 30.4,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name mart_estimates does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 1
     },
@@ -1008,7 +1128,7 @@
       "expected": 0.027,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name mart_estimates does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 3
     },
@@ -1022,7 +1142,7 @@
       "expected": 0.0,
       "measured": 0.0,
       "status": "reproduced",
-      "reason": "printed in cell 72",
+      "reason": "unchanged although a source moved",
       "note": "",
       "round": 1
     },
@@ -1036,7 +1156,7 @@
       "expected": 23.7,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name mart_estimates does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 1
     },
@@ -1050,7 +1170,7 @@
       "expected": 37.5,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name mart_estimates does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 1
     },
@@ -1064,7 +1184,7 @@
       "expected": 7,
       "measured": 7.0,
       "status": "reproduced",
-      "reason": "printed in cell 73",
+      "reason": "unchanged although a source moved",
       "note": "",
       "round": 0
     },
@@ -1078,7 +1198,7 @@
       "expected": 21,
       "measured": 21.0,
       "status": "reproduced",
-      "reason": "printed in cell 73",
+      "reason": "unchanged although a source moved",
       "note": "the 49 pairwise comparisons the memo counts are 7 + 21 + 21",
       "round": 0
     },
@@ -1092,7 +1212,7 @@
       "expected": 21,
       "measured": 21.0,
       "status": "reproduced",
-      "reason": "printed in cell 73",
+      "reason": "unchanged although a source moved",
       "note": "",
       "round": 0
     },
@@ -1106,7 +1226,7 @@
       "expected": 96.3,
       "measured": 96.26,
       "status": "reproduced",
-      "reason": "printed in cell 73",
+      "reason": "unchanged although a source moved",
       "note": "",
       "round": 1
     },
@@ -1121,7 +1241,7 @@
       "expected": 2.3,
       "measured": 2.26,
       "status": "reproduced",
-      "reason": "printed in cell 73",
+      "reason": "unchanged although a source moved",
       "note": "",
       "round": 1
     },
@@ -1136,7 +1256,7 @@
       "expected": 1.5,
       "measured": 1.48,
       "status": "reproduced",
-      "reason": "printed in cell 73",
+      "reason": "unchanged although a source moved",
       "note": "",
       "round": 1
     },
@@ -1150,7 +1270,7 @@
       "expected": -3.3,
       "measured": -3.39,
       "status": "reproduced",
-      "reason": "printed in cell 73",
+      "reason": "unchanged although a source moved",
       "note": "printed as a log difference, minus 0.0339, which the memo reads as minus 3.3%",
       "round": 1
     },
@@ -1164,7 +1284,7 @@
       "expected": 0.2657,
       "measured": 0.2657,
       "status": "reproduced",
-      "reason": "printed in cell 73",
+      "reason": "unchanged although a source moved",
       "note": "",
       "round": 4
     },
@@ -1178,7 +1298,7 @@
       "expected": 0.395,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name mart_estimates does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 3
     },
@@ -1193,7 +1313,7 @@
       "expected": 48.4,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name mart_estimates does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 1
     },
@@ -1208,7 +1328,7 @@
       "expected": 36.3,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name mart_estimates does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 1
     },
@@ -1223,7 +1343,7 @@
       "expected": 61.4,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name mart_estimates does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 1
     },
@@ -1237,7 +1357,7 @@
       "expected": 0.043,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name mart_estimates does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 3
     },
@@ -1251,7 +1371,7 @@
       "expected": 0.289,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name mart_estimates does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 3
     },
@@ -1265,7 +1385,7 @@
       "expected": 33.5,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name mart_estimates does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 1
     },
@@ -1279,7 +1399,7 @@
       "expected": 23.4,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name mart_estimates does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 1
     },
@@ -1293,7 +1413,7 @@
       "expected": 44.5,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name mart_estimates does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 1
     },
@@ -1307,7 +1427,7 @@
       "expected": -0.069,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name mart_event_study does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 3
     },
@@ -1322,7 +1442,7 @@
       "expected": -6.7,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name mart_event_study does not exist! (the notebook stopped at cell 33)",
       "note": "the README rounds it to 7% down",
       "round": 1
     },
@@ -1336,7 +1456,7 @@
       "expected": -14.2,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name mart_event_study does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 1
     },
@@ -1350,7 +1470,7 @@
       "expected": 1.5,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name mart_event_study does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 1
     },
@@ -1392,7 +1512,7 @@
       "expected": 0,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name mart_estimates does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 0
     },
@@ -1406,7 +1526,7 @@
       "expected": 3.9,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name mart_event_study does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 1
     },
@@ -1420,7 +1540,7 @@
       "expected": 2.3,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name mart_event_study does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 1
     },
@@ -1434,7 +1554,7 @@
       "expected": -4.5,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name mart_event_study does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 1
     },
@@ -1448,7 +1568,7 @@
       "expected": 0,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name mart_event_study does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 0
     },
@@ -1462,7 +1582,7 @@
       "expected": 3.94,
       "measured": 3.94,
       "status": "reproduced",
-      "reason": "printed in cell 76",
+      "reason": "unchanged although a source moved",
       "note": "",
       "round": 2
     },
@@ -1476,7 +1596,7 @@
       "expected": 3,
       "measured": 3.0,
       "status": "reproduced",
-      "reason": "printed in cell 76",
+      "reason": "unchanged although a source moved",
       "note": "",
       "round": 0
     },
@@ -1490,7 +1610,7 @@
       "expected": 0.268,
       "measured": 0.268,
       "status": "reproduced",
-      "reason": "printed in cell 76",
+      "reason": "unchanged although a source moved",
       "note": "",
       "round": 3
     },
@@ -1504,7 +1624,7 @@
       "expected": 12,
       "measured": 12.2,
       "status": "reproduced",
-      "reason": "printed in cell 74",
+      "reason": "unchanged although a source moved",
       "note": "",
       "round": 0
     },
@@ -1518,7 +1638,7 @@
       "expected": 17,
       "measured": 17.299999999999997,
       "status": "reproduced",
-      "reason": "printed in cell 74",
+      "reason": "unchanged although a source moved",
       "note": "",
       "round": 0
     },
@@ -1532,7 +1652,7 @@
       "expected": -20,
       "measured": -20.4,
       "status": "reproduced",
-      "reason": "printed in cell 74",
+      "reason": "unchanged although a source moved",
       "note": "",
       "round": 0
     },
@@ -1546,7 +1666,7 @@
       "expected": -43,
       "measured": -43.4,
       "status": "reproduced",
-      "reason": "printed in cell 74",
+      "reason": "unchanged although a source moved",
       "note": "",
       "round": 0
     },
@@ -1560,7 +1680,7 @@
       "expected": 6,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name panel_balanced does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 0
     },
@@ -1574,7 +1694,7 @@
       "expected": 33.9,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name mart_event_study does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 1
     },
@@ -1588,7 +1708,7 @@
       "expected": 20.9,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name mart_event_study does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 1
     },
@@ -1602,7 +1722,7 @@
       "expected": 48.1,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name mart_event_study does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 1
     },
@@ -1616,7 +1736,7 @@
       "expected": 7,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name mart_event_study does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 0
     },
@@ -1630,7 +1750,7 @@
       "expected": 80,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name mart_event_study does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 0
     },
@@ -1644,7 +1764,7 @@
       "expected": 46.6,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name mart_event_study does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 1
     },
@@ -1658,7 +1778,7 @@
       "expected": 34.4,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name mart_event_study does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 1
     },
@@ -1672,7 +1792,7 @@
       "expected": 59.8,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name mart_event_study does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 1
     },
@@ -1686,7 +1806,7 @@
       "expected": 6,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name mart_event_study does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 0
     },
@@ -1700,7 +1820,7 @@
       "expected": 73,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name mart_event_study does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 0
     },
@@ -1714,7 +1834,7 @@
       "expected": 54.7,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name mart_event_study does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 1
     },
@@ -1728,7 +1848,7 @@
       "expected": 40.2,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name mart_event_study does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 1
     },
@@ -1742,7 +1862,7 @@
       "expected": 70.6,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name mart_event_study does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 1
     },
@@ -1756,7 +1876,7 @@
       "expected": 5,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name mart_event_study does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 0
     },
@@ -1770,7 +1890,7 @@
       "expected": 67,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name mart_event_study does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 0
     },
@@ -1784,7 +1904,7 @@
       "expected": 59.4,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name mart_event_study does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 1
     },
@@ -1798,7 +1918,7 @@
       "expected": 43.5,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name mart_event_study does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 1
     },
@@ -1812,7 +1932,7 @@
       "expected": 77.0,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name mart_event_study does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 1
     },
@@ -1826,7 +1946,7 @@
       "expected": 4,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name mart_event_study does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 0
     },
@@ -1840,7 +1960,7 @@
       "expected": 61,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name mart_event_study does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 0
     },
@@ -1854,7 +1974,7 @@
       "expected": 61.6,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name mart_event_study does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 1
     },
@@ -1868,7 +1988,7 @@
       "expected": 41.6,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name mart_event_study does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 1
     },
@@ -1882,7 +2002,7 @@
       "expected": 84.4,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name mart_event_study does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 1
     },
@@ -1896,7 +2016,7 @@
       "expected": 3,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name mart_event_study does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 0
     },
@@ -1910,7 +2030,7 @@
       "expected": 38,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name mart_event_study does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 0
     },
@@ -1924,7 +2044,7 @@
       "expected": 62.7,
       "measured": 62.717,
       "status": "reproduced",
-      "reason": "printed in cell 76",
+      "reason": "unchanged although a source moved",
       "note": "",
       "round": 1
     },
@@ -1938,7 +2058,7 @@
       "expected": 53.4,
       "measured": 53.418,
       "status": "reproduced",
-      "reason": "printed in cell 76",
+      "reason": "unchanged although a source moved",
       "note": "",
       "round": 1
     },
@@ -1952,7 +2072,7 @@
       "expected": 36.4,
       "measured": 36.413,
       "status": "reproduced",
-      "reason": "printed in cell 76",
+      "reason": "unchanged although a source moved",
       "note": "",
       "round": 1
     },
@@ -1966,7 +2086,7 @@
       "expected": 36.6,
       "measured": 36.575,
       "status": "reproduced",
-      "reason": "printed in cell 76",
+      "reason": "unchanged although a source moved",
       "note": "",
       "round": 1
     },
@@ -1980,7 +2100,7 @@
       "expected": 0.0475,
       "measured": 0.0475,
       "status": "reproduced",
-      "reason": "printed in cell 77",
+      "reason": "unchanged although a source moved",
       "note": "",
       "round": 4
     },
@@ -1994,7 +2114,7 @@
       "expected": 0.133,
       "measured": 0.133,
       "status": "reproduced",
-      "reason": "printed in cell 77",
+      "reason": "unchanged although a source moved",
       "note": "",
       "round": 3
     },
@@ -2009,7 +2129,7 @@
       "expected": 14.2,
       "measured": 14.2,
       "status": "reproduced",
-      "reason": "printed in cell 77",
+      "reason": "unchanged although a source moved",
       "note": "",
       "round": 1
     },
@@ -2037,7 +2157,7 @@
       "expected": 0.0433,
       "measured": 0.0433,
       "status": "reproduced",
-      "reason": "printed in cell 77",
+      "reason": "unchanged although a source moved",
       "note": "",
       "round": 4
     },
@@ -2051,7 +2171,7 @@
       "expected": 12.9,
       "measured": 12.9,
       "status": "reproduced",
-      "reason": "printed in cell 77",
+      "reason": "unchanged although a source moved",
       "note": "",
       "round": 1
     },
@@ -2065,7 +2185,7 @@
       "expected": 3,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name mart_estimates does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 0
     },
@@ -2093,7 +2213,7 @@
       "expected": 6,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name plant_rotor does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 0
     },
@@ -2107,7 +2227,7 @@
       "expected": 565,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name plant_rotor does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 0
     },
@@ -2121,7 +2241,7 @@
       "expected": 66,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name mart_estimates does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 0
     },
@@ -2136,7 +2256,7 @@
       "expected": 44.3,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name mart_estimates does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 1
     },
@@ -2150,7 +2270,7 @@
       "expected": 34.0,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name mart_estimates does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 1
     },
@@ -2164,7 +2284,7 @@
       "expected": 55.6,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name mart_estimates does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 1
     },
@@ -2178,7 +2298,7 @@
       "expected": 10,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name mart_estimates does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 0
     },
@@ -2193,7 +2313,7 @@
       "expected": 34.5,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name mart_estimates does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 1
     },
@@ -2207,7 +2327,7 @@
       "expected": 27.1,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name mart_estimates does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 1
     },
@@ -2221,7 +2341,7 @@
       "expected": 42.2,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name mart_estimates does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 1
     },
@@ -2235,7 +2355,7 @@
       "expected": 4,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name mart_estimates does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 0
     },
@@ -2249,7 +2369,7 @@
       "expected": 198.6,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name mart_estimates does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 1
     },
@@ -2263,7 +2383,7 @@
       "expected": 35.7,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name mart_estimates does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 1
     },
@@ -2277,7 +2397,7 @@
       "expected": 556.7,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name mart_estimates does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 1
     },
@@ -2291,7 +2411,7 @@
       "expected": 18,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name dim_plant_export does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 0
     },
@@ -2305,7 +2425,7 @@
       "expected": 10,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name mart_estimates does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 0
     },
@@ -2320,7 +2440,7 @@
       "expected": 4,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name dq_assertions does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 0
     },
@@ -2334,7 +2454,7 @@
       "expected": 3,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name fct_turbine does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 0
     },
@@ -2348,7 +2468,7 @@
       "expected": 3,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name dim_plant_export does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 0
     },
@@ -2390,7 +2510,7 @@
       "expected": 80,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name mart_estimates does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 0
     },
@@ -2404,7 +2524,7 @@
       "expected": 498,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name mart_estimates does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 0
     },
@@ -2419,7 +2539,7 @@
       "expected": 48.4,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name mart_estimates does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 1
     },
@@ -2433,7 +2553,7 @@
       "expected": 36.3,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name mart_estimates does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 1
     },
@@ -2447,7 +2567,7 @@
       "expected": 61.4,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name mart_estimates does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 1
     },
@@ -2461,7 +2581,7 @@
       "expected": 76,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name mart_estimates does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 0
     },
@@ -2475,7 +2595,7 @@
       "expected": 498,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name mart_estimates does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 0
     },
@@ -2490,7 +2610,7 @@
       "expected": 43.0,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name mart_estimates does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 1
     },
@@ -2504,7 +2624,7 @@
       "expected": 33.2,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name mart_estimates does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 1
     },
@@ -2518,7 +2638,7 @@
       "expected": 53.4,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name mart_estimates does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 1
     },
@@ -2532,7 +2652,7 @@
       "expected": 105,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name mart_estimates does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 0
     },
@@ -2546,7 +2666,7 @@
       "expected": 498,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name mart_estimates does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 0
     },
@@ -2560,7 +2680,7 @@
       "expected": 52.8,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name mart_estimates does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 1
     },
@@ -2574,7 +2694,7 @@
       "expected": 40.6,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name mart_estimates does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 1
     },
@@ -2588,7 +2708,7 @@
       "expected": 66.0,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name mart_estimates does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 1
     },
@@ -2602,7 +2722,7 @@
       "expected": 80,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name mart_estimates does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 0
     },
@@ -2616,7 +2736,7 @@
       "expected": 292,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name mart_estimates does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 0
     },
@@ -2630,7 +2750,7 @@
       "expected": 56.8,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name mart_estimates does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 1
     },
@@ -2644,7 +2764,7 @@
       "expected": 43.6,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name mart_estimates does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 1
     },
@@ -2658,7 +2778,7 @@
       "expected": 71.3,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name mart_estimates does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 1
     },
@@ -2672,7 +2792,7 @@
       "expected": 80,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name mart_estimates does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 0
     },
@@ -2686,7 +2806,7 @@
       "expected": 550,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name mart_estimates does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 0
     },
@@ -2700,7 +2820,7 @@
       "expected": 49.9,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name mart_estimates does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 1
     },
@@ -2714,7 +2834,7 @@
       "expected": 37.6,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name mart_estimates does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 1
     },
@@ -2728,7 +2848,7 @@
       "expected": 63.4,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name mart_estimates does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 1
     },
@@ -2742,7 +2862,7 @@
       "expected": 80,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name mart_estimates does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 0
     },
@@ -2756,7 +2876,7 @@
       "expected": 498,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name mart_estimates does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 0
     },
@@ -2770,7 +2890,7 @@
       "expected": 49.6,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name mart_estimates does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 1
     },
@@ -2784,7 +2904,7 @@
       "expected": 39.7,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name mart_estimates does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 1
     },
@@ -2798,7 +2918,7 @@
       "expected": 60.0,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name mart_estimates does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 1
     },
@@ -2812,7 +2932,7 @@
       "expected": 108,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name mart_estimates does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 0
     },
@@ -2826,7 +2946,7 @@
       "expected": 31.1,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name mart_estimates does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 1
     },
@@ -2840,7 +2960,7 @@
       "expected": 348,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name panel_balanced does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 0
     },
@@ -2854,7 +2974,7 @@
       "expected": 84,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name mart_estimates does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 0
     },
@@ -2868,7 +2988,7 @@
       "expected": 133,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name mart_estimates does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 0
     },
@@ -2882,7 +3002,7 @@
       "expected": 15,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name panel_balanced does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 0
     },
@@ -2896,7 +3016,7 @@
       "expected": 0,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name dq_assertions does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 0
     },
@@ -2910,7 +3030,7 @@
       "expected": 37,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name mart_estimates does not exist! (the notebook stopped at cell 33)",
       "note": "the memo's arithmetic on its own rounded figures, 1.484 and 1.087",
       "round": 0
     },
@@ -2939,7 +3059,7 @@
       "expected": 0,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name dq_assertions does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 0
     },
@@ -2953,7 +3073,7 @@
       "expected": 3615,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name dq_assertions does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 0
     },
@@ -2967,7 +3087,7 @@
       "expected": 3282,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name dq_assertions does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 0
     },
@@ -2981,7 +3101,7 @@
       "expected": 3527,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name dq_assertions does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 0
     },
@@ -2995,7 +3115,7 @@
       "expected": 1125,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name dq_assertions does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 0
     },
@@ -3009,7 +3129,7 @@
       "expected": 0,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name dq_assertions does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 0
     },
@@ -3023,7 +3143,7 @@
       "expected": 1529,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name dq_assertions does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 0
     },
@@ -3037,7 +3157,7 @@
       "expected": 29,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name dq_assertions does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 0
     },
@@ -3051,7 +3171,7 @@
       "expected": 0,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name dq_assertions does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 0
     },
@@ -3065,7 +3185,7 @@
       "expected": 0,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name dq_assertions does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 0
     },
@@ -3079,7 +3199,7 @@
       "expected": 170,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name dq_assertions does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 0
     },
@@ -3093,7 +3213,7 @@
       "expected": 53,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name dq_assertions does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 0
     },
@@ -3107,7 +3227,7 @@
       "expected": 18,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name dq_assertions does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 0
     },
@@ -3121,7 +3241,7 @@
       "expected": 11,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name dq_assertions does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 0
     },
@@ -3135,7 +3255,7 @@
       "expected": 10,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name dq_assertions does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 0
     },
@@ -3149,7 +3269,7 @@
       "expected": 624,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name dq_assertions does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 0
     },
@@ -3163,7 +3283,7 @@
       "expected": 4,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name dq_assertions does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 0
     },
@@ -3177,7 +3297,7 @@
       "expected": 19,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name dq_assertions does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 0
     },
@@ -3191,7 +3311,7 @@
       "expected": 0,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name dq_assertions does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 0
     },
@@ -3205,7 +3325,7 @@
       "expected": 19,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name dq_assertions does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 0
     },
@@ -3219,7 +3339,7 @@
       "expected": 1,
       "measured": null,
       "status": "not_run",
-      "reason": "database file not found: /home/runner/work/data-analytics-portfolio/data-analytics-portfolio/04-wind-repowering/uswtdb.duckdb",
+      "reason": "query failed: Catalog Error: Table with name plant_scope does not exist! (the notebook stopped at cell 33)",
       "note": "",
       "round": 0
     }
@@ -3227,18 +3347,20 @@
   "printed_from": "the executed copy of this run",
   "has_print_matches": true,
   "counts": {
-    "reproduced": 31,
-    "drift": 0,
+    "reproduced": 33,
+    "drift": 1,
     "drift_outside_band": 0,
     "failed": 0,
-    "not_run": 184,
+    "not_run": 181,
     "not_reproducible": 5
   },
-  "verdict": "31 of 220 listed figures reproduced on 2026-12-21; 184 not run; 5 not reproducible in CI by design.",
+  "verdict": "33 of 220 listed figures reproduced on 2026-12-28; 1 drifted inside the band; 181 not run; 5 not reproducible in CI by design.",
   "blocked_rule": null,
   "any_source_changed": true,
-  "expected_change": false,
-  "job_failed": true,
-  "failure_reason": "The notebook stopped, and no source changed in a way the contract expects, so the stop is the notebook's own.",
-  "working_tree": []
+  "expected_change": true,
+  "job_failed": false,
+  "failure_reason": "",
+  "working_tree": [
+    "M 04-wind-repowering/memo/pull_manifest.json"
+  ]
 }
